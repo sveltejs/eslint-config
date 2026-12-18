@@ -11,9 +11,10 @@ export default [
 	js.configs.recommended,
 	...ts.configs.recommended,
 	...svelte.configs.recommended,
-	prettier,
+	{ ...prettier, name: 'config-prettier' },
 	...svelte.configs.prettier,
 	{
+		name: '@sveltejs/eslint-config/svelte-parser',
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
 		languageOptions: {
 			parserOptions: {
@@ -24,6 +25,7 @@ export default [
 		}
 	},
 	{
+		name: '@sveltejs/eslint-config/rules',
 		plugins: {
 			n: node, '@stylistic': stylistic
 		},
